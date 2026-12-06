@@ -15,7 +15,7 @@ def inspect(path):
         if len(files) > 5000 or sum(item.file_size for item in files) > 50_000_000:
             raise ValueError('Archive exceeds inspection limits')
         names = [item.filename for item in files]
-        unsafe = [name for name in names if name.startswith(('/', '\\')) or '..' in PurePosixPath(name.replace('\\', '/')).parts]
+        unsafe = [name for name in names if name.startswith(('/', '\\')) or re.match(r'^[A-Za-z]:', name) or '..' in PurePosixPath(name.replace('\\', '/')).parts]
         skills = [name for name in names if PurePosixPath(name).name == 'SKILL.md']
         scripts = [name for name in names if PurePosixPath(name).suffix.lower() in SCRIPT_EXTENSIONS]
         urls = set()
